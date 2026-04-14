@@ -1,0 +1,153 @@
+:root {
+  --bg: #ffffff;
+  --surface: #f4f6f8;
+  --surface-elevated: #e8ecf0;
+  --text: #1a2332;
+  --text-muted: #5c6b7f;
+  --accent: #1a7fd4;
+  --accent-dim: #1566ad;
+  --danger: #d63b3b;
+  --success: #2ea043;
+  --radius: 16px;
+  --radius-sm: 12px;
+  --shadow: 0 8px 32px rgba(26, 35, 50, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: "Outfit", system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -20%, rgba(26, 127, 212, 0.08), transparent),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(46, 160, 67, 0.05), transparent),
+    var(--bg);
+  color: var(--text);
+}
+
+.calc {
+  width: min(100%, 360px);
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(26, 35, 50, 0.08);
+  overflow: hidden;
+}
+
+.display-wrap {
+  padding: 20px 20px 12px;
+  background: linear-gradient(180deg, var(--surface-elevated) 0%, var(--surface) 100%);
+}
+
+.expression {
+  min-height: 1.5rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  word-break: break-all;
+}
+
+.result {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 2.5rem;
+  font-weight: 600;
+  text-align: right;
+  padding: 8px 0 4px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 16px;
+  padding-top: 8px;
+}
+
+button {
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-sm);
+  min-height: 56px;
+  cursor: pointer;
+  color: var(--text);
+  background: var(--surface-elevated);
+  transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button:hover {
+  background: #dde2e8;
+}
+
+.key-op {
+  color: var(--accent);
+  background: rgba(26, 127, 212, 0.12);
+}
+
+.key-op:hover {
+  background: rgba(26, 127, 212, 0.2);
+}
+
+.key-fn {
+  color: var(--text-muted);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.key-eq {
+  grid-column: span 2;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%);
+  color: #fff;
+}
+
+.key-eq:hover {
+  filter: brightness(1.08);
+}
+
+.key-danger {
+  color: var(--danger);
+  background: rgba(214, 59, 59, 0.1);
+}
+
+.key-danger:hover {
+  background: rgba(214, 59, 59, 0.18);
+}
+
+.key-zero {
+  grid-column: span 2;
+}
+
+@media (max-width: 380px) {
+  .result {
+    font-size: 2rem;
+  }
+
+  button {
+    min-height: 52px;
+    font-size: 1.15rem;
+  }
+}
